@@ -64,26 +64,32 @@ Serket can be executed directly as a standalone CLI on Windows, Linux, or macOS 
 
 ---
 
-## Current capabilities
+## Current Capabilities & Roadmap
 
-| Capability | Status | Notes |
+| Capability | Status | Operational Scope & Scope Notes |
 |:---|:---:|:---|
 | **LDAP/DC-only collection** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Users, groups, systems, domain policy, OU/container hierarchy, GPOs, trusts, owner+DACL permissions and AD CS data |
-| **Optional offline SYSVOL** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Explicit local/mounted copy only: Registry.pol, script inventory and Local Users and Groups preferences |
-| **System classification** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Workstations, member servers and domain controllers are modeled and counted separately |
-| **Authentication** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Password prompt, NTLM hash, Kerberos cache and optional LDAPS |
-| **Rate-limit jitter** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | `--rate-limit` + `--jitter` randomize the LDAP paging cadence (±50% by default) |
-| **Relationship graph** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Directed multigraph; parallel permissions are preserved instead of overwriting one another |
-| **Global path analysis** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | OPSEC-weighted Dijkstra paths to high-value nodes |
-| **Interactive path query** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Choose a loaded source and target/Tier 0; computation uses the saved graph and does not query AD again |
-| **Universal search** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Name, SID, UPN, DN, DNS name and `sAMAccountName` |
-| **Node and relationship inspector** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Controls, controlled by, memberships, paths, evidence, impact and remediation context |
-| **Local web workbench** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Overview, Paths, Explorer, Exposure and Detection views; English default, Spanish optional |
-| **Docker packaging** | ![](https://img.shields.io/badge/Prepared-1e293b?style=flat-square) | Hardened image, Compose file and multi-architecture GHCR workflow are included |
-| **AD CS classification** | ![](https://img.shields.io/badge/Partial-f59e0b?style=flat-square) | Automated ESC1 classification only |
-| **Trust analysis** | ![](https://img.shields.io/badge/Partial-f59e0b?style=flat-square) | Trust objects are enumerated; advanced abuse conclusions are not inferred yet |
-| **Detection validation** | ![](https://img.shields.io/badge/Partial-f59e0b?style=flat-square) | Guidance and expected telemetry are shown; live SIEM/EDR evidence import is not implemented yet |
-| **Collection bundle** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Manifest plus separate JSON files for identities, systems, permissions, directory structure, AD CS, graph and analysis |
+| **AD CS classification (ESC1–ESC5)** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Automated analysis for ESC1, ESC2, ESC3, ESC4 (template ACLs) and ESC5 (CA container). *(Note: Host-level CA registry/RPC checks for ESC6–ESC8 will be added in upcoming updates)* |
+| **Domain & Forest Trust analysis** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Complete enumeration of domain trusts, direction, transitivity, trust type and SID filtering posture risk checks. *(Note: Multi-forest cross-trust attack path traversal in graph will be added in upcoming updates)* |
+| **Detection Catalog & Mitigation** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Detailed catalog of expected telemetry (Windows Event IDs 4624, 4662, 4768, 4769, 4706, 4886, 5136) and defensive remediation guidance for every technique. *(Note: Live SIEM/EDR API log ingestion and .evtx import will be added in upcoming updates)* |
+| **Rate-limit & Jitter Engine** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | `--rate-limit` + `--jitter` randomize LDAP paging cadence (±50% default) to avoid triggering detection thresholds |
+| **Directed Multigraph Engine** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Directed multigraph preserves parallel permissions without overwriting overlapping relationships |
+| **Global Attack Path Analysis** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | OPSEC-weighted Dijkstra shortest-path calculations to Tier-0 and high-value identity targets |
+| **Interactive Graph Query** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Arbitrary source-to-target path exploration in memory without sending additional LDAP queries to the DC |
+| **Universal Identity Search** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Instant search across Name, SID, UPN, DN, DNS name and `sAMAccountName` |
+| **Node & Relationship Inspector** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Detailed panel showing controls, controlled by, memberships, paths, evidence, impact and remediation context |
+| **Investigation Web Workbench** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Standalone local browser UI with Overview, Paths, Explorer, Exposure and Detection views (English default, Spanish optional) |
+| **External Surface Correlation** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Correlates internal AD identities with externally exposed services (OWA, ADFS, VPN, NTLM/Basic endpoints) |
+| **Optional Offline SYSVOL** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Explicit local or mounted copy only: Registry.pol, script inventory, and Local Users/Groups preferences |
+| **System Classification** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Automatically models and separates Domain Controllers, Member Servers, and Workstations |
+| **Authentication Flexibility** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Interactive password prompt, NTLM hash pass-the-hash, Kerberos ticket cache (ccache) and optional LDAPS |
+| **Collection Bundle & Manifest** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Modular JSON archive for identities, systems, ACLs, structure, graph, AD CS, and posture summaries |
+| **Standalone Windows Executable** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Pre-compiled single-file `serket.exe` v2.1 with zero Python installation or virtual environment requirements |
+| **Docker Packaging** | ![](https://img.shields.io/badge/Available-10b981?style=flat-square) | Non-root hardened container, Docker Compose file, and multi-architecture GHCR build workflow |
+
+> [!NOTE]
+> **Upcoming Updates Roadmap:**
+> Features highlighted with future release notes—such as automated multi-forest cross-trust path hopping in the graph, direct SIEM/EDR API telemetry validation (.evtx import), and authorized CA host endpoint audits (ESC6–ESC8)—are actively being developed for upcoming minor releases, maintaining Serket's commitment to low-telemetry, agentless collection.
 
 ---
 

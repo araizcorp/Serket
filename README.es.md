@@ -64,26 +64,32 @@ Serket puede ejecutarse directamente como CLI independiente en Windows, Linux o 
 
 ---
 
-## Estado de las funciones
+## Capacidades del Sistema y Hoja de Ruta
 
-| Función | Estado | Alcance y notas |
+| Capacidad | Estado | Alcance Operativo y Notas de Versión |
 |:---|:---:|:---|
 | **Colección LDAP/DC-only** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Usuarios, grupos, sistemas, directivas de dominio, jerarquía OU/contenedores, GPO, trusts, permisos de propietario+DACL y AD CS |
-| **SYSVOL offline opcional** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Copia local o montada autorizada: Registry.pol, inventario de scripts y preferencias de usuarios/grupos locales |
-| **Clasificación de sistemas** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Estaciones de trabajo, servidores miembro y controladores de dominio se modelan y cuentan por separado |
-| **Autenticación** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Prompt de contraseña, hash NTLM, caché Kerberos y LDAPS opcional |
-| **Rate-limit con jitter** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | `--rate-limit` + `--jitter` aleatorizan la cadencia de paginación LDAP (±50% por defecto) |
-| **Grafo de relaciones** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Multigrafo dirigido; conserva permisos paralelos sin sobrescribir relaciones |
-| **Rutas globales** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Algoritmo Dijkstra con ponderación OPSEC hacia objetivos de alto valor y Tier 0 |
-| **Consulta interactiva** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Origen hacia destino o Tier 0 sobre el grafo en memoria sin volver a consultar al controlador |
-| **Buscador universal** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Nombre, SID, UPN, DN, DNS y `sAMAccountName` |
-| **Inspector de nodos y relaciones** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Controla, controlado por, membresías, rutas, evidencia, impacto y remediación |
-| **Workbench web local** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Vistas Resumen, Rutas, Explorer, Superficie y Detección; inglés por defecto, español seleccionable |
-| **Empaquetado Docker** | ![](https://img.shields.io/badge/Preparado-1e293b?style=flat-square) | Imagen endurecida sin privilegios, Docker Compose y publicación GHCR multi-arquitectura |
-| **Clasificación AD CS** | ![](https://img.shields.io/badge/Parcial-f59e0b?style=flat-square) | Detección automatizada de plantillas vulnerables ESC1 |
-| **Análisis de Trusts** | ![](https://img.shields.io/badge/Parcial-f59e0b?style=flat-square) | Enumeración de relaciones de confianza; inferencias de abuso avanzado planificadas |
-| **Validación de detección** | ![](https://img.shields.io/badge/Parcial-f59e0b?style=flat-square) | Guía y telemetría esperada; importación en vivo de evidencia SIEM/EDR en desarrollo |
-| **Paquete de colección** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Manifiesto con archivos JSON modulares para identidades, sistemas, permisos, estructura, grafo y análisis |
+| **Clasificación AD CS (ESC1–ESC5)** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Análisis automatizado para ESC1, ESC2, ESC3, ESC4 (ACLs de plantillas) y ESC5 (contenedor CA). *(Nota: Comprobaciones de registro/RPC en el host de la CA para ESC6–ESC8 se agregarán en próximas actualizaciones)* |
+| **Análisis de Trusts y Bosques** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Enumeración completa de relaciones de confianza, dirección, transitividad, tipo y evaluación de riesgo de filtrado de SIDs. *(Nota: El cálculo de rutas de ataque cruzadas entre bosques en el grafo se agregará en próximas actualizaciones)* |
+| **Catálogo de Detección y Remediación** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Catálogo completo con IDs de eventos de Windows (4624, 4662, 4768, 4769, 4706, 4886, 5136) y guía técnica de mitigación para cada ataque. *(Nota: La ingesta en vivo de logs SIEM/EDR y la importación de archivos .evtx se agregarán en próximas actualizaciones)* |
+| **Motor de Rate-limit y Jitter** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | `--rate-limit` + `--jitter` aleatorizan la cadencia de paginación LDAP (±50% por defecto) para no activar umbrales de detección en EDR/SIEM |
+| **Grafo Multigrafo Dirigido** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Multigrafo en NetworkX que conserva permisos paralelos sin sobrescribir relaciones superpuestas |
+| **Rutas Globales de Ataque** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Algoritmo Dijkstra con ponderación OPSEC para calcular las rutas más discretas hacia Tier 0 y activos de alto valor |
+| **Consulta Interactiva de Rutas** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Exploración origen-destino sobre el grafo en memoria sin volver a consultar al controlador de dominio |
+| **Buscador Universal de Identidades** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Búsqueda instantánea por Nombre, SID, UPN, DN, nombre DNS y `sAMAccountName` |
+| **Inspector de Nodos y Relaciones** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Panel con detalle de quién controla, quién es controlado, membresías, rutas, evidencia, impacto y directrices de mitigación |
+| **Workbench Web Local** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Interfaz web local con vistas de Resumen, Rutas, Explorer, Superficie y Detección (inglés por defecto, español disponible) |
+| **Correlación de Superficie Externa** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Correlaciona identidades internas con servicios expuestos a Internet (OWA, ADFS, VPN y endpoints NTLM/Basic) |
+| **SYSVOL Offline Opcional** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Copia local o montada autorizada: Registry.pol, inventario de scripts y preferencias de usuarios/grupos locales |
+| **Clasificación de Sistemas** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Modela y clasifica de forma independiente Controladores de Dominio, Servidores Miembro y Estaciones de Trabajo |
+| **Flexibilidad de Autenticación** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Prompt de contraseña interactivo, hash NTLM, tickets Kerberos cacheados (ccache) y LDAPS opcional |
+| **Paquete de Colección y Manifiesto** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Archivo JSON modular para identidades, sistemas, permisos, estructura, grafo, AD CS y análisis de postura |
+| **Binario Independiente para Windows** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Ejecutable compilado `serket.exe` v2.1 de un solo archivo, listo para usar sin requerir Python ni dependencias |
+| **Empaquetado Docker** | ![](https://img.shields.io/badge/Disponible-10b981?style=flat-square) | Contenedor endurecido sin privilegios root, archivo Docker Compose y flujo GHCR multi-arquitectura |
+
+> [!NOTE]
+> **Hoja de Ruta de Próximas Actualizaciones:**
+> Las características señaladas con notas de futuras versiones —tales como el cálculo de saltos multi-bosque en el grafo, la importación directa de telemetría de SIEM/EDR (.evtx en vivo) y el sondeo autenticado de endpoints de CA (ESC6–ESC8)— se incorporarán progresivamente en las próximas actualizaciones menores, manteniendo inalterada la premisa fundamental de Serket: recolección silenciosa, con control de cadencia y sin necesidad de instalar agentes.
 
 ---
 
