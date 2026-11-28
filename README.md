@@ -36,6 +36,14 @@ Serket is not presented as “undetectable.” Its controlled collection profile
 
 ---
 
+### Fast Headless Collection (CLI)
+
+Serket can be executed directly as a standalone CLI on Windows, Linux, or macOS to audit an Active Directory environment with controlled LDAP pacing, real-time multigraph synthesis, and instant attack surface summarization:
+
+![Serket CLI Execution](docs/media/serket-terminal-cli.png)
+
+---
+
 ### Visual Workbench Interface
 
 ![Serket Workbench — Domain overview](docs/media/serket-workbench-overview.png)

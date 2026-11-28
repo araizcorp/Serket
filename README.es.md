@@ -36,6 +36,14 @@ Serket no se presenta como “indetectable”. Su perfil de colección controlad
 
 ---
 
+### Ejecución Rápida en Terminal (CLI)
+
+Serket puede ejecutarse directamente como CLI independiente en Windows, Linux o macOS para auditar entornos de Active Directory con control de ritmo LDAP (rate-limit & jitter), síntesis de multigrafo en tiempo real y resumen instantáneo de superficies de ataque:
+
+![Ejecución de Serket en Terminal CLI](docs/media/serket-terminal-cli.png)
+
+---
+
 ### Interfaz Visual del Workbench
 
 ![Serket Workbench — Vista general del dominio](docs/media/serket-workbench-overview.png)
