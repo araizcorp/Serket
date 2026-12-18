@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/araizcorp/Serket/releases/tag/v2.1.0"><img src="https://img.shields.io/badge/Release-v2.1.0-e02b20?style=for-the-badge&logo=github&logoColor=white" alt="Release v2.1.0"></a>
+[![GitHub Stars](https://img.shields.io/github/stars/araizcorp/Serket?style=for-the-badge&color=eab308&label=Stars)](https://github.com/araizcorp/Serket/stargazers)
   <img src="https://img.shields.io/badge/Architecture-Local--First-0f172a?style=for-the-badge" alt="Local-First">
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Docker-1e293b?style=for-the-badge" alt="Platforms">
   <img src="https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-0f172a?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10 | 3.11 | 3.12">
@@ -585,3 +586,5 @@ tests/                     automated regression tests
 Use Serket only on systems you own or are explicitly authorized in writing to assess. The operator is responsible for scope, timing, rules of engagement, legal compliance and secure handling of results.
 
 Copyright © 2026 **AraizCorp LLC**. Source code is provided under the [MIT License](LICENSE). The license does not grant rights to the Serket or AraizCorp names, logos or visual identity. Read the full [legal and responsibility notice](LEGAL.md) before use; a [Spanish translation](LEGAL.es.md) is also available.
+
+> If Serket helped you in your assessment or lab, consider leaving a ⭐ on GitHub.
